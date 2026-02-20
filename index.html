@@ -1,0 +1,320 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  ArrowRight, 
+  MessageCircle, 
+  DoorOpen, 
+  Scale, 
+  Users, 
+  Target, 
+  Heart, 
+  CheckCircle2, 
+  User,
+  Zap,
+  TrendingUp,
+  Star
+} from 'lucide-react';
+
+const App = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const whatsappLink = "https://chat.whatsapp.com/KFJoXD8XD7b5Vvj0y23EFN?mode=gi_t";
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 overflow-x-hidden">
+      {/* Header Fics */}
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-5'}`}>
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          <div className="font-bold text-xl tracking-tighter text-amber-600">MINELLA</div>
+          <a 
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-amber-600 hover:bg-amber-700 text-white px-5 py-2 rounded-full text-sm font-semibold transition-all flex items-center gap-2"
+          >
+            <MessageCircle size={18} />
+            <span>Intră în Joc</span>
+          </a>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative h-screen flex items-center justify-center text-center overflow-hidden">
+        {/* Background Image / Overlay */}
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-slate-50 z-10"></div>
+          <img 
+            src="https://images.unsplash.com/photo-1493612276216-ee3925520721?auto=format&fit=crop&q=80" 
+            alt="Deschizând ușa către lumină"
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        <div className="relative z-20 max-w-4xl px-6 pt-20">
+          <div className="inline-block px-4 py-1.5 mb-6 bg-amber-600/20 backdrop-blur-sm border border-amber-500/30 rounded-full text-amber-400 font-medium text-sm tracking-wide uppercase">
+            Transformarea începe acum
+          </div>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+            PAY OR PLAY <br />
+            <span className="text-amber-500 italic">Jocul vieții tale</span>
+          </h1>
+          <p className="text-xl md:text-2xl text-slate-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+            Plătește cu implicarea și câștigă o investiție în tine… fără bani.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a 
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-amber-500 hover:bg-amber-600 text-slate-950 px-8 py-4 rounded-xl text-lg font-bold transition-all transform hover:scale-105 flex items-center justify-center gap-2 shadow-xl shadow-amber-500/20"
+            >
+              Intră în joc acum <ArrowRight size={20} />
+            </a>
+          </div>
+        </div>
+        
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
+            <div className="w-1 h-2 bg-white rounded-full"></div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sectiunea 1 - Provocarea */}
+      <section className="py-24 px-6 bg-white">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="flex justify-center mb-8">
+            <div className="p-4 bg-amber-50 rounded-full text-amber-600">
+              <Scale size={48} strokeWidth={1.5} />
+            </div>
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-slate-900">
+            Când te-ai gândit ultima oară la tine cu adevărat?
+          </h2>
+          <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
+            Nu la ce „trebuie” să faci, ci la ce ai nevoie tu. <br />
+            <span className="font-semibold text-amber-600">Aici nu vorbim despre magie. E despre alegere.</span>
+          </p>
+        </div>
+      </section>
+
+      {/* Sectiunea 2 - Ai doua optiuni */}
+      <section className="py-24 px-6 bg-slate-50">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Ai două opțiuni</h2>
+            <div className="w-24 h-1 bg-amber-500 mx-auto"></div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 items-stretch">
+            {/* Varianta PAY */}
+            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm transition-all hover:shadow-md">
+              <div className="text-slate-400 mb-6 font-bold tracking-widest uppercase text-sm">Opțiunea PAY</div>
+              <h3 className="text-2xl font-bold mb-6 text-slate-700">Abordarea Clasică</h3>
+              <p className="text-slate-600 mb-8 leading-relaxed">
+                Plătești ședințe, investești bani și aștepți pasiv ca transformarea să apară de la sine. Procesul este lent și deseori te simți blocat în aceleași tipare.
+              </p>
+              <div className="flex items-center gap-2 text-slate-400 font-medium">
+                <CheckCircle2 size={20} className="text-slate-300" />
+                <span>Consum de resurse financiare</span>
+              </div>
+            </div>
+
+            {/* Varianta PLAY */}
+            <div className="bg-amber-600 p-8 rounded-3xl shadow-2xl shadow-amber-900/10 text-white transform md:-translate-y-4">
+              <div className="text-amber-200 mb-6 font-bold tracking-widest uppercase text-sm">Opțiunea PLAY</div>
+              <h3 className="text-2xl font-bold mb-6">Metoda Transformării Active</h3>
+              <p className="text-amber-50 mb-8 leading-relaxed">
+                Intri în joc și contribui activ la transformarea ta reală chiar azi. Investești implicare în loc de bani.
+              </p>
+              <ul className="space-y-4">
+                <li className="flex items-center gap-3">
+                  <div className="bg-amber-500 p-1 rounded-full"><CheckCircle2 size={18} /></div>
+                  <span className="font-medium">Beneficiezi de sesiuni 1:1 cu mine</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <div className="bg-amber-500 p-1 rounded-full"><CheckCircle2 size={18} /></div>
+                  <span className="font-medium">Începi procesul transformațional acum</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <div className="bg-amber-500 p-1 rounded-full"><CheckCircle2 size={18} /></div>
+                  <span className="font-medium">Te întorci la tine prin acțiune</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sectiunea 3 - Ce inseamna PLAY */}
+      <section className="py-24 px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-6">Ce înseamnă PLAY, concret:</h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            {[
+              { 
+                icon: <Users className="text-amber-600" />, 
+                title: "Echipa Oriflame", 
+                text: "Intri într-o structură stabilă, într-o echipă de oameni motivați." 
+              },
+              { 
+                icon: <Target className="text-amber-600" />, 
+                title: "Ghidare 1:1", 
+                text: "Primești suport, mentorat și strategii personalizate zilnic." 
+              },
+              { 
+                icon: <TrendingUp className="text-amber-600" />, 
+                title: "Creștere Reală", 
+                text: "Construiești independență financiară în paralel cu cea personală." 
+              },
+              { 
+                icon: <Star className="text-amber-600" />, 
+                title: "Satisfacție", 
+                text: "Transformi oportunitatea într-un stil de viață cu sens profund." 
+              }
+            ].map((item, i) => (
+              <div key={i} className="p-8 rounded-2xl bg-slate-50 hover:bg-white border border-transparent hover:border-amber-100 transition-all hover:shadow-lg text-center">
+                <div className="inline-flex p-3 rounded-xl bg-amber-100 mb-6">{item.icon}</div>
+                <h4 className="text-lg font-bold mb-3">{item.title}</h4>
+                <p className="text-slate-600 text-sm leading-relaxed">{item.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <a 
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-amber-600 font-bold text-xl hover:gap-4 transition-all"
+            >
+              Vreau să joc! <ArrowRight />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Sectiunea 4 - Despre mine */}
+      <section className="py-24 px-6 bg-slate-900 text-white overflow-hidden relative">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
+          <div className="w-full md:w-1/2 relative">
+            <div className="absolute -inset-4 bg-amber-600/20 blur-3xl rounded-full"></div>
+            <img 
+              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80" 
+              alt="Minella"
+              className="relative w-full aspect-[4/5] object-cover rounded-[2rem] shadow-2xl grayscale hover:grayscale-0 transition-all duration-700"
+            />
+          </div>
+          <div className="w-full md:w-1/2">
+            <h2 className="text-4xl font-bold mb-8">De ce să lucrezi cu mine</h2>
+            <p className="text-amber-500 font-semibold mb-6 text-xl">Sunt Minella,</p>
+            <div className="space-y-6 text-slate-300 text-lg leading-relaxed">
+              <p>
+                Coach în autocunoaștere, manifestare conștientă și vindecare emoțională. Nu îți promit rețete magice, ci o cale fundamentată.
+              </p>
+              <p>
+                Ofer ghidare practică, sprijin constant și experiență trăită, nu doar teorie citită din cărți. Sunt alături de tine în fiecare etapă a procesului.
+              </p>
+              <p className="text-white font-medium">
+                Te ajut să vezi ce poți face cu adevărat atunci când alegi să te implici și să renunți la fricile care te-au ținut pe loc.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sectiunea 5 - PAY OR PLAY - Inspiratie */}
+      <section className="py-24 px-6 bg-white text-center">
+        <div className="max-w-3xl mx-auto">
+          <Heart className="mx-auto text-amber-500 mb-8" size={48} fill="currentColor" opacity={0.2} />
+          <h2 className="text-4xl font-bold mb-8 leading-tight">Alege azi PLAY și fă primul pas spre tine.</h2>
+          <p className="text-xl text-slate-600 mb-12 italic leading-relaxed">
+            "Practic, te plătești singur/ă. Pentru că începi de azi să lucrezi cu tine. Și asta este cea mai mare dovadă de iubire de sine."
+          </p>
+          <a 
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-slate-950 text-white px-10 py-5 rounded-2xl text-xl font-bold transition-all hover:bg-slate-800 shadow-xl"
+          >
+            Începe acum
+          </a>
+        </div>
+      </section>
+
+      {/* Sectiunea 6 - Inscriere */}
+      <section className="py-24 px-6 bg-amber-50">
+        <div className="max-w-4xl mx-auto bg-white rounded-[3rem] p-10 md:p-16 shadow-xl border border-amber-100 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">Rezervă-ți locul în comunitate</h2>
+          <p className="text-lg text-slate-600 mb-10">
+            Intră în grupul meu de WhatsApp pentru a primi toate detaliile și pentru a începe călătoria alături de noi.
+          </p>
+          
+          <div className="flex flex-col gap-6 items-center">
+            <a 
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto bg-[#25D366] hover:bg-[#128C7E] text-white px-12 py-5 rounded-2xl text-xl font-bold transition-all flex items-center justify-center gap-3 shadow-lg shadow-green-500/20"
+            >
+              <MessageCircle size={24} /> Accesează Grupul WhatsApp
+            </a>
+            
+            <div className="flex items-center gap-4 w-full">
+              <div className="h-px bg-slate-200 flex-grow"></div>
+              <span className="text-slate-400 font-medium">SAU</span>
+              <div className="h-px bg-slate-200 flex-grow"></div>
+            </div>
+
+            <p className="text-slate-600">
+              Trimite-mi un mesaj privat cu <span className="font-bold">numele și numărul tău</span> de telefon pentru a te contacta direct.
+            </p>
+          </div>
+
+          <div className="mt-12 pt-10 border-t border-slate-100 grid sm:grid-cols-2 gap-6">
+            <div className="flex items-center justify-center gap-3 text-amber-600 font-bold uppercase tracking-wider text-sm">
+              <CheckCircle2 size={18} /> Participare Gratuită
+            </div>
+            <div className="flex items-center justify-center gap-3 text-amber-600 font-bold uppercase tracking-wider text-sm">
+              <Zap size={18} /> Locuri Limitate
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-6 bg-slate-950 text-white text-center">
+        <div className="max-w-xl mx-auto">
+          <p className="mb-6 font-medium text-slate-300">Vrei să mă cunoști mai bine?</p>
+          <a 
+            href="https://www.tiktok.com/@gabrielaminella7?_r=1" 
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 rounded-full transition-all text-sm mb-12 border border-white/10"
+          >
+            <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.9-.32-1.89-.32-2.82-.12-1.49.32-2.85 1.54-3.14 3.03-.13.71-.1 1.44.1 2.13.41 1.25 1.51 2.29 2.81 2.47 1.14.18 2.37-.15 3.23-.95.7-.63 1.13-1.52 1.15-2.46.12-4.14.05-8.28.08-12.43z"/></svg>
+            Urmărește-mă pe TikTok
+          </a>
+          
+          <div className="pt-8 border-t border-white/5 text-slate-500 text-xs leading-relaxed">
+            <p className="mb-4">© {new Date().getFullYear()} Minella Transformation. Toate drepturile rezervate.</p>
+            <p className="max-w-md mx-auto italic">
+              Disclaimer: Acest program nu garantează rezultate financiare sau personale, ci oferă ghidare și suport pentru dezvoltare personală.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
